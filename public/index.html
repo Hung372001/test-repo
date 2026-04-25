@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Phiếu nhập kho VIMES</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="entry-surface" aria-labelledby="page-title">
+        <header class="document-header">
+          <div class="company-lines">
+            <label>
+              <span>Đơn vị</span>
+              <input data-field="unitName" name="unitName" required />
+            </label>
+            <label>
+              <span>Bộ phận</span>
+              <input data-field="departmentName" name="departmentName" />
+            </label>
+          </div>
+
+          <div class="document-title">
+            <p>Mẫu số 01 - VT</p>
+            <h1 id="page-title">Phiếu nhập kho</h1>
+            <label>
+              <span>Ngày nhập</span>
+              <input data-field="receiptDate" name="receiptDate" type="date" required />
+            </label>
+          </div>
+
+          <div class="account-lines">
+            <label>
+              <span>Nợ</span>
+              <input data-field="debitAccount" name="debitAccount" maxlength="30" />
+            </label>
+            <label>
+              <span>Có</span>
+              <input data-field="creditAccount" name="creditAccount" maxlength="30" />
+            </label>
+          </div>
+        </header>
+
+        <form id="receipt-form" class="receipt-form">
+          <div class="field-grid">
+            <label>
+              <span>Số phiếu</span>
+              <input data-field="receiptNo" name="receiptNo" maxlength="50" required />
+            </label>
+            <label>
+              <span>Người giao hàng</span>
+              <input data-field="deliveryPerson" name="deliveryPerson" required />
+            </label>
+            <label>
+              <span>Theo chứng từ</span>
+              <input data-field="sourceDocumentNo" name="sourceDocumentNo" />
+            </label>
+            <label>
+              <span>Nhập tại kho</span>
+              <input data-field="warehouseName" name="warehouseName" required />
+            </label>
+            <label class="wide-field">
+              <span>Địa điểm</span>
+              <input data-field="warehouseLocation" name="warehouseLocation" />
+            </label>
+          </div>
+
+          <div class="table-toolbar">
+            <h2>Chi tiết hàng hóa</h2>
+            <button id="add-item" class="icon-text-button" type="button" title="Thêm dòng">
+              <span aria-hidden="true">+</span>
+              Thêm dòng
+            </button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="item-table">
+              <thead>
+                <tr>
+                  <th class="col-index">STT</th>
+                  <th>Tên, nhãn hiệu, quy cách, phẩm chất</th>
+                  <th>Mã số</th>
+                  <th>Đơn vị tính</th>
+                  <th>Số lượng theo chứng từ</th>
+                  <th>Số lượng thực nhập</th>
+                  <th>Đơn giá</th>
+                  <th>Thành tiền</th>
+                  <th class="col-action"></th>
+                </tr>
+              </thead>
+              <tbody id="items-body"></tbody>
+            </table>
+          </div>
+
+          <div class="total-row">
+            <label>
+              <span>Tổng số tiền bằng chữ</span>
+              <input data-field="totalAmountWords" name="totalAmountWords" />
+            </label>
+            <output id="total-amount">0 ₫</output>
+          </div>
+
+          <label class="note-field">
+            <span>Ghi chú</span>
+            <textarea data-field="notes" name="notes" rows="3"></textarea>
+          </label>
+
+          <div class="form-actions">
+            <button class="secondary-button" id="reset-form" type="button">Làm mới</button>
+            <button class="primary-button" type="submit">Lưu phiếu</button>
+          </div>
+
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <aside class="history-panel" aria-labelledby="history-title">
+        <div class="history-header">
+          <h2 id="history-title">Phiếu đã lưu</h2>
+          <button id="reload-list" class="icon-button" type="button" title="Tải lại danh sách">
+            ↻
+          </button>
+        </div>
+        <div id="receipt-list" class="receipt-list"></div>
+        <div id="receipt-detail" class="receipt-detail"></div>
+      </aside>
+    </main>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
